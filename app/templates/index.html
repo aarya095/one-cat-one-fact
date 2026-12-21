@@ -1,26 +1,119 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>CatMood 🐱</title>
-    <link rel="stylesheet" href="/static/style.css">
-    <link rel="icon" href="https://cataas.com/cat">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#9281d8">
+    <meta name="description" content="A little dose of cats and random feline facts.">
+
+    <title>CatMood 🐱</title>
+
+    <link rel="preconnect" href="https://cataas.com">
+    <link rel="stylesheet" href="/static/style.css?v=2">
+
+    <link rel="icon" href="https://cataas.com/cat">
 </head>
+
 <body>
 
-<div class="container">
-    <h1>🐾 CatMood</h1>
-    <p class="subtitle">Tap for a random cat + fact</p>
-
-    <button id="cat-btn">Give me a cat 😺</button>
-
-    <div id="card" class="hidden">
-        <img id="cat-img" src="" />
-        <p id="fact"></p>
+    <!-- Decorative background paw prints -->
+    <div class="paw-background" aria-hidden="true">
+        <span class="paw paw-1">🐾</span>
+        <span class="paw paw-2">🐾</span>
+        <span class="paw paw-3">🐾</span>
+        <span class="paw paw-4">🐾</span>
+        <span class="paw paw-5">🐾</span>
+        <span class="paw paw-6">🐾</span>
+        <span class="paw paw-7">🐾</span>
+        <span class="paw paw-8">🐾</span>
     </div>
-    <p class="footer">Made with love + caffeine</p>
-</div>
 
-<script src="/static/script.js"></script>
+    <main class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-icon" aria-hidden="true">🐱</div>
+
+            <h1>CatMood<span>®</span></h1>
+
+            <p class="subtitle">
+                Your daily dose of feline randomness.
+            </p>
+        </header>
+
+        <!-- Main interaction -->
+        <section class="main-section">
+
+
+            <button id="cat-btn" type="button">
+                <span class="button-icon">🐾</span>
+                <span id="button-text">Find me a cat!</span>
+                <span class="button-arrow">→</span>
+            </button>
+
+            <!-- Cat card -->
+            <div id="card" class="cat-card hidden">
+
+                <div class="card-top">
+                    <span class="card-label">YOUR DAILY CAT DOSE</span>
+                    <span class="card-emoji">😺</span>
+                </div>
+
+                <!-- Loading state -->
+                <div id="loading-state" class="loading-state hidden">
+                    <div class="loading-cat">🐈</div>
+                    <p>Searching the cat universe...</p>
+                    <div class="loading-bar">
+                        <div class="loading-progress"></div>
+                    </div>
+                </div>
+
+                <!-- Cat image -->
+                <div id="image-wrapper" class="image-wrapper hidden">
+                    <img
+                        id="cat-img"
+                        src=""
+                        alt="A randomly selected cat"
+                    />
+
+                    <span class="image-sticker">MEOW!</span>
+                </div>
+
+                <!-- Cat fact -->
+                <div id="fact-section" class="fact-section hidden">
+                    <div class="fact-heading">
+                        <span>💡</span>
+                        DID YOU KNOW?
+                    </div>
+
+                    <p id="fact" aria-live="polite"></p>
+
+                    <div class="fact-footer">
+                        <span>Certified feline knowledge 🐾</span>
+                    </div>
+                </div>
+
+                <!-- Error state -->
+                <div id="error-state" class="error-state hidden">
+                    <div class="error-emoji">😿</div>
+                    <p>Oops! Our cat escaped.</p>
+                    <span>Let's try fetching another one.</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with <span>♥</span>, caffeine & questionable cat obsession.</p>
+        </footer>
+
+    </main>
+
+    <script src="/static/script.js?v=2"></script>
+
 </body>
 </html>

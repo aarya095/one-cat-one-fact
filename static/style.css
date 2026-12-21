@@ -1,139 +1,720 @@
-/* Reset + base */
+
+/* =========================================
+   1. Variables and reset
+========================================= */
+
+:root {
+    --primary: #8068c9;
+    --primary-dark: #6b54b5;
+    --text: #37304d;
+    --muted: #817991;
+    --white: #ffffff;
+    --lavender: #eee9ff;
+    --pink: #ffb8d0;
+
+    --card-shadow: 0 20px 60px rgba(56, 39, 105, 0.16);
+}
+
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    margin: 0;
-    font-family: system-ui, sans-serif;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    color: white;
+    min-height: 100vh;
+    min-height: 100svh;
 
-    /* Better mobile centering */
+    font-family: "Trebuchet MS", system-ui, sans-serif;
+    color: var(--text);
+
+    background: linear-gradient(
+        135deg,
+        #b7a8f0,
+        #e2b9df,
+        #f4c6d8
+    );
+
+    background-size: 200% 200%;
+    animation: backgroundShift 14s ease infinite;
+
     display: flex;
     justify-content: center;
     align-items: center;
 
-    min-height: 100vh;
-    padding: 20px;
+    padding: 40px 20px;
+    overflow-x: hidden;
+
+    transition: background 0.8s ease;
 }
 
-/* Main container */
-.container {
-    text-align: center;
-    width: 100%;
-    max-width: 420px;
+button {
+    font-family: inherit;
 }
 
-/* Headings */
-h1 {
-    margin-bottom: 5px;
+button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 5px;
+}
+
+/* =========================================
+   2. Background animation
+========================================= */
+
+@keyframes backgroundShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.paw-background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.paw {
+    position: absolute;
+    opacity: 0.18;
+    font-size: 35px;
+    animation: floatPaw 8s ease-in-out infinite;
+}
+
+.paw-1 {
+    top: 12%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.paw-2 {
+    top: 25%;
+    right: 12%;
+    font-size: 48px;
+    animation-delay: 2s;
+}
+
+.paw-3 {
+    bottom: 15%;
+    left: 15%;
+    animation-delay: 1s;
+}
+
+.paw-4 {
+    bottom: 25%;
+    right: 10%;
+    font-size: 42px;
+    animation-delay: 3s;
+}
+
+.paw-5 {
+    top: 55%;
+    left: 5%;
+    font-size: 25px;
+    animation-delay: 4s;
+}
+
+.paw-6 {
+    top: 8%;
+    right: 35%;
+    font-size: 25px;
+    animation-delay: 2.5s;
+}
+
+.paw-7 {
+    bottom: 5%;
+    right: 40%;
+    font-size: 30px;
+    animation-delay: 1.5s;
+}
+
+.paw-8 {
+    top: 65%;
+    right: 5%;
     font-size: 28px;
+    animation-delay: 3.5s;
+}
+
+@keyframes floatPaw {
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+
+    50% {
+        transform: translateY(-25px) rotate(15deg);
+    }
+}
+
+/* =========================================
+   3. Main layout
+========================================= */
+
+.container {
+    width: 100%;
+    max-width: 460px;
+
+    position: relative;
+    z-index: 1;
+
+    text-align: center;
+}
+
+/* =========================================
+   4. Header
+========================================= */
+
+.header {
+    margin-bottom: 35px;
+
+    animation: slideDown 0.7s ease both;
+}
+
+.logo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 20px;
+
+    font-size: 30px;
+
+    box-shadow: 0 8px 25px rgba(70, 49, 120, 0.1);
+
+    margin-bottom: 12px;
+
+    animation: logoBounce 3s ease-in-out infinite;
+}
+
+h1 {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+h1 span {
+    font-size: 11px;
+    vertical-align: top;
+    margin-left: 3px;
 }
 
 .subtitle {
-    opacity: 0.8;
-    margin-bottom: 20px;
+    color: rgba(55, 48, 77, 0.72);
     font-size: 14px;
+    margin-top: 6px;
 }
 
-/* Button (mobile-friendly touch size) */
-button {
-    width: 100%;
-    max-width: 280px;
+@keyframes logoBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
 
-    background: white;
-    color: #333;
-    border: none;
-
-    padding: 14px 20px;
-    font-size: 16px;
-
-    border-radius: 999px;
-    cursor: pointer;
-
-    transition: transform 0.2s, box-shadow 0.2s;
+    50% {
+        transform: translateY(-5px) rotate(5deg);
+    }
 }
 
-button:active {
-    transform: scale(0.97); /* better for mobile than hover */
-}
-
-button:hover {
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-}
-
-/* Card */
-#card {
-    margin-top: 20px;
-    background: white;
-    color: black;
-    padding: 15px;
-    border-radius: 15px;
-
-    animation: fadeIn 0.5s ease;
-}
-
-/* Image */
-img {
-    width: 100%;
-    height: auto;
-    border-radius: 10px;
-
-    transition: transform 0.3s;
-}
-
-img:hover {
-    transform: scale(1.03);
-}
-
-/* Fact text */
-#fact {
-    margin-top: 12px;
-    font-size: 15px;
-    line-height: 1.4;
-}
-
-/* Footer */
-.footer {
-    margin-top: 15px;
-    font-size: 12px;
-    opacity: 0.7;
-}
-
-/* Hidden state */
-.hidden {
-    display: none;
-}
-
-/* Animation */
-@keyframes fadeIn {
+@keyframes slideDown {
     from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(-15px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* 📱 Mobile-specific tweaks */
+/* =========================================
+   5. Intro section
+========================================= */
+
+.intro-text {
+    margin-bottom: 25px;
+    animation: fadeUp 0.8s ease both;
+    animation-delay: 0.15s;
+}
+
+
+.intro-text h2 {
+    font-size: 32px;
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+.intro-text h2 span {
+    color: #fff;
+    text-shadow: 0 3px 12px rgba(95, 64, 150, 0.15);
+}
+
+.intro-text p {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(55, 48, 77, 0.75);
+}
+
+/* =========================================
+   6. Main button
+========================================= */
+
+#cat-btn {
+    width: 100%;
+    max-width: 280px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    margin: 0 auto;
+
+    padding: 16px 22px;
+
+    border: none;
+    border-radius: 18px;
+
+    background: var(--white);
+    color: var(--primary-dark);
+
+    font-size: 15px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow: 0 10px 25px rgba(77, 53, 130, 0.15);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+#cat-btn:hover:not(:disabled) {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(77, 53, 130, 0.23);
+}
+
+#cat-btn:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+#cat-btn:disabled {
+    cursor: wait;
+    opacity: 0.8;
+}
+
+.button-icon {
+    font-size: 19px;
+}
+
+.button-arrow {
+    font-size: 20px;
+    transition: transform 0.2s ease;
+}
+
+#cat-btn:hover:not(:disabled) .button-arrow {
+    transform: translateX(5px);
+}
+
+
+/* =========================================
+   7. Cat card
+========================================= */
+
+.cat-card {
+    margin-top: 30px;
+
+    padding: 16px;
+
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 24px;
+
+    box-shadow: var(--card-shadow);
+
+    text-align: left;
+
+    animation: cardAppear 0.55s ease both;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 14px;
+}
+
+.card-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: var(--muted);
+}
+
+.card-emoji {
+    font-size: 21px;
+    animation: wiggle 2s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+    0%, 100% {
+        transform: rotate(0);
+    }
+
+    25% {
+        transform: rotate(-10deg);
+    }
+
+    75% {
+        transform: rotate(10deg);
+    }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   8. Image
+========================================= */
+
+.image-wrapper {
+    position: relative;
+    overflow: hidden;
+
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    border-radius: 16px;
+    background: #eee9f7;
+}
+
+.image-wrapper img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    opacity: 0;
+
+    transition: transform 0.5s ease;
+}
+
+.image-wrapper img.loaded {
+    opacity: 1;
+    animation: catAppear 0.55s ease both;
+}
+
+.image-wrapper:hover img.loaded {
+    transform: scale(1.04);
+}
+
+@keyframes catAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.9) rotate(-2deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+.image-sticker {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    padding: 7px 12px;
+
+    background: var(--pink);
+    color: #713f59;
+
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    border-radius: 20px;
+
+    transform: rotate(6deg);
+}
+
+/* =========================================
+   9. Fact section
+========================================= */
+
+.fact-section {
+    margin-top: 15px;
+
+    padding: 16px;
+
+    border-radius: 15px;
+
+    background: #f6f2ff;
+
+    animation: factReveal 0.6s ease both;
+}
+
+.fact-heading {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+
+    color: var(--primary);
+}
+
+.fact-heading span {
+    font-size: 16px;
+}
+
+#fact {
+    margin-top: 10px;
+
+    font-size: 14px;
+    line-height: 1.65;
+
+    color: #49415c;
+    overflow-wrap: anywhere;
+}
+
+.fact-footer {
+    margin-top: 13px;
+    padding-top: 10px;
+
+    border-top: 1px solid #e7dff8;
+
+    font-size: 12px;
+    color: #978cae;
+}
+
+@keyframes factReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   10. Loading state
+========================================= */
+
+.loading-state {
+    padding: 35px 10px;
+    text-align: center;
+}
+
+.loading-cat {
+    display: inline-block;
+    font-size: 42px;
+
+    animation: loadingBounce 0.8s ease-in-out infinite;
+}
+
+.loading-state p {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+@keyframes loadingBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(8deg);
+    }
+}
+
+.loading-bar {
+    width: 70%;
+    height: 5px;
+
+    margin: 18px auto 0;
+
+    background: #e7defa;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.loading-progress {
+    height: 100%;
+    width: 40%;
+
+    background: var(--primary);
+    border-radius: inherit;
+
+    animation: loadingProgress 1.2s ease-in-out infinite;
+}
+
+@keyframes loadingProgress {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(250%);
+    }
+}
+
+/* =========================================
+   11. Error state
+========================================= */
+
+.error-state {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.error-emoji {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.error-state p {
+    font-size: 15px;
+    font-weight: 800;
+    color: #6b54b5;
+}
+
+.error-state span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+/* =========================================
+   12. Footer
+========================================= */
+
+.footer {
+    margin-top: 35px;
+
+    animation: fadeUp 1s ease both;
+    animation-delay: 0.3s;
+}
+
+.footer p {
+    font-size: 11px;
+    color: rgba(55, 48, 77, 0.8);
+}
+
+.footer p span {
+    color: #e95d91;
+    font-size: 14px;
+}
+
+.footer small {
+    display: block;
+    margin-top: 7px;
+
+    font-size: 10px;
+    color: rgba(55, 48, 77, 0.6);
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   13. Responsive design
+========================================= */
+
 @media (max-width: 480px) {
+    body {
+        padding: 30px 16px;
+        align-items: flex-start;
+    }
+
+    .container {
+        margin-top: 15px;
+    }
+
+    .header {
+        margin-bottom: 30px;
+    }
+
     h1 {
-        font-size: 24px;
+        font-size: 32px;
     }
 
-    .subtitle {
-        font-size: 13px;
+    .intro-text h2 {
+        font-size: 28px;
     }
 
-    button {
-        font-size: 15px;
+    .cat-card {
         padding: 12px;
+        border-radius: 20px;
+    }
+
+    .image-wrapper {
+        aspect-ratio: 1 / 1;
+    }
+
+    .fact-section {
+        padding: 13px;
     }
 
     #fact {
-        font-size: 14px;
+        font-size: 13px;
+    }
+}
+
+/* =========================================
+   14. Reduced motion accessibility
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }
